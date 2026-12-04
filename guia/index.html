@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Ramp-o-matic</title>
+<meta name="description" content="Cómo usar Ramp-o-matic en DaVinci Resolve Studio: rampas de velocidad, edición de curvas, capas, whip transitions y render.">
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../logo.svg" alt="" width="26" height="26">Ramp-o-matic <span class="by">de RE!</span></a>
+  <nav>
+    <a href="../">Descarga</a>
+    <a href="./" class="on">Guía</a>
+  </nav>
+</header>
+
+<div class="guide">
+  <aside class="toc">
+    <h4>En esta guía</h4>
+    <ol id="toc">
+      <li><a href="#que-es">Qué es</a></li>
+      <li><a href="#instalar">Instalar</a></li>
+      <li><a href="#el-panel">El panel</a></li>
+      <li><a href="#rampa">La rampa de velocidad</a></li>
+      <li><a href="#editar">Editar la curva</a></li>
+      <li><a href="#atajos">Atajos</a></li>
+      <li><a href="#capas">Capas sobre un clip</a></li>
+      <li><a href="#whip">Whip en un adjustment clip</a></li>
+      <li><a href="#render">Liviano, Final y render</a></li>
+      <li><a href="#clips">La lista de clips</a></li>
+      <li><a href="#actualizar">Actualizar y desinstalar</a></li>
+      <li><a href="#problemas">Si algo no anda</a></li>
+    </ol>
+    <a class="cta" href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">Descargar</a>
+  </aside>
+
+  <article class="doc">
+    <h1>Guía de Ramp-o-matic</h1>
+    <p class="intro">Todo lo que hace el panel, en el orden en que lo vas a necesitar. Versión 0.2.0.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="que-es">Qué es</h2>
+    <p>Ramp-o-matic es un panel para <b>DaVinci Resolve Studio 21</b> con un editor de curvas grande. Se abre al lado de Resolve, mira qué tienes seleccionado en el timeline y te da la herramienta que corresponde:</p>
+    <ul>
+      <li><b>Un clip o un compound clip</b> → una <b>rampa de velocidad</b>: dibujas qué cuadro del original se ve en cada momento. Encima le puedes sumar <b>zoom, rotación, wobble, blur y grano</b>.</li>
+      <li><b>Un adjustment clip sobre un corte</b> → una <b>whip transition</b> (paneo o giro con motion blur), más <b>zoom, blur, grano, rotación y wobble</b>.</li>
+      <li><b>Varios clips</b> → te ofrece juntarlos en un compound, para que la rampa cruce los cortes.</li>
+    </ul>
+    <p>Todo lo que haces queda guardado en el propio clip, dentro de su efecto. Si copias el clip o duplicas el timeline, la rampa viaja con él, y el panel la vuelve a leer cuando lo seleccionas.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="instalar">Instalar</h2>
+    <ol>
+      <li>Descarga <b>Ramp-o-matic-0.2.0.lua</b> de la <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">última versión</a>.</li>
+      <li>En DaVinci Resolve Studio, abre <b>Workspace → Console</b>.</li>
+      <li>Arrastra el archivo <b>.lua</b> a la consola. Instala el panel y el efecto <b>Ramp-o-matic</b> (queda en <b>Effects → Ramp-o-matic</b>).</li>
+      <li>Reinicia Resolve y abre <b>Workspace → Workflow Integrations → Ramp-o-matic</b>.</li>
+    </ol>
+    <div class="tip"><p><b>Para reparar o actualizar a mano:</b> arrastra un <b>.lua</b> nuevo, o el mismo, a la consola. No hace falta desinstalar antes.</p></div>
+    <p>Los paneles de Workflow Integration existen solo en la versión <b>Studio</b> de Resolve. Ramp-o-matic funciona en Windows.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="el-panel">El panel</h2>
+    <p>El panel es horizontal, para que la curva tenga lugar. Arriba está la barra de título. Abajo, la barra de herramientas y el gráfico. A los costados aparecen las capas y sus ajustes cuando hacen falta. Y abajo de todo, la barra del clip con el botón para aplicar.</p>
+
+    <h3>Qué muestra según lo que selecciones</h3>
+    <ul>
+      <li><b>Un clip, un compound o un adjustment clip:</b> su curva. Si no hay nada seleccionado, el panel toma el clip que está <b>bajo el cabezal</b> (lo dice en la barra de título).</li>
+      <li><b>Varios clips:</b> el botón <b>Crear compound con estos clips</b>. El audio enlazado queda afuera, en el timeline, y el panel sigue con el compound nuevo.</li>
+      <li><b>Nada (o un timeline vacío):</b> un recordatorio de qué va dónde.</li>
+    </ul>
+    <figure><img src="../img/varios.webp" width="2160" height="1170" alt="El panel con varios clips seleccionados" loading="lazy"><figcaption>Con varios clips seleccionados, el panel te ofrece juntarlos en un compound.</figcaption></figure>
+
+    <h3>La barra de título</h3>
+    <table>
+      <tr><td>Etiqueta naranja</td><td>Qué estás editando: <b>Speed ramp</b>, o las capas de un adjustment clip (<b>Whip · Zoom · Blur · Grano</b>).</td></tr>
+      <tr><td>Nombre del clip</td><td>Pista, timecode, largo en cuadros y fps del clip.</td></tr>
+      <tr><td>Edición: Liviano / Final</td><td>La calidad con la que se ven los efectos mientras editas (ver <a href="#render">Liviano, Final y render</a>).</td></tr>
+      <tr><td>Clips</td><td>La lista de clips del timeline que tienen Ramp-o-matic. El punto avisa si alguno quedó en la otra calidad.</td></tr>
+      <tr><td><b>?</b></td><td>Los atajos de teclado.</td></tr>
+      <tr><td>Engranaje</td><td>Ajustes: actualizaciones, desinstalar y registros.</td></tr>
+      <tr><td>Chinche</td><td><b>Siempre visible:</b> el panel queda arriba de Resolve.</td></tr>
+      <tr><td>● Resolve</td><td>La conexión. Verde: conectado. Clic: vuelve a leer todo de Resolve.</td></tr>
+    </table>
+
+    <h3>Cuándo escribe en Resolve</h3>
+    <p>El panel escribe en Resolve cada vez que <b>sueltas el mouse</b>, no mientras arrastras: así Resolve no se traba. Lo controla la casilla <b>En vivo</b>, abajo a la derecha. Si la apagas, editas tranquilo y escribes todo junto con <b>Aplicar al clip</b>.</p>
+    <p>A un clip sin rampa, el efecto se le agrega <b>recién cuando editas algo</b>: seleccionar un clip no lo modifica.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="rampa">La rampa de velocidad</h2>
+    <figure><img src="../img/tiempo.webp" width="2160" height="1170" alt="La curva de tiempo con tres rampas en escalera" loading="lazy"><figcaption>La capa Tiempo: el preset «Escalera: 3 rampas», con un keyframe seleccionado y sus manijas.</figcaption></figure>
+    <p>Selecciona un clip o un compound. La curva naranja es la capa <b>Tiempo</b>:</p>
+    <ul>
+      <li><b>Eje horizontal:</b> el cuadro del clip en el timeline, de su principio a su fin.</li>
+      <li><b>Eje vertical:</b> qué cuadro del archivo original se ve en ese momento.</li>
+    </ul>
+    <p>Para leerla: <b>más empinada, más rápido</b>. <b>Plana, congelado</b>. <b>Bajando, en reversa</b>. La línea punteada en diagonal es la velocidad normal del clip.</p>
+
+    <h3>Las puntas</h3>
+    <p>El primer y el último keyframe quedan siempre al principio y al final del clip en el timeline, pero <b>suben y bajan</b>: eligen desde qué cuadro del original arranca el clip y en cuál termina. Así puedes arrancar más tarde, terminar antes, ir para atrás o hacer ida y vuelta. Las líneas punteadas horizontales marcan la <b>edición del clip</b> (lo que usaba antes de la rampa).</p>
+
+    <h3>Presets</h3>
+    <p>Pasa el mouse por <b>Presets</b> para ver curvas listas. Elegir uno reemplaza la curva de la capa, y se deshace con <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+    <ul>
+      <li><b>Lineal, Ease in-out, S invertida</b> (rápido · lento · rápido), <b>Rápido → lento, Lento → rápido.</b></li>
+      <li><b>Escalera: 2, 3 o 4 rampas:</b> mesetas, que casi se frenan en cada keyframe y aceleran entre ellos.</li>
+      <li><b>Reversa, Ping-pong (ida y vuelta), Ida lenta · vuelta rápida, Ping-pong ×2.</b></li>
+    </ul>
+    <figure><img src="../img/reversa.webp" width="2160" height="1170" alt="Una curva de ida y vuelta" loading="lazy"><figcaption>«Ping-pong»: sube hasta el final de la edición y vuelve. La velocidad pasa por 0 en la vuelta.</figcaption></figure>
+
+    <h3>La vista Velocidad</h3>
+    <p>Arriba a la izquierda, <b>Velocidad</b> muestra la misma curva como velocidad, en %. Es solo para mirar: se edita en <b>Tiempo</b>. Lo que queda por debajo de 0 va en reversa. Abajo a la derecha del gráfico ves siempre la velocidad mínima y máxima.</p>
+    <figure><img src="../img/velocidad.webp" width="2160" height="1170" alt="La vista de velocidad" loading="lazy"><figcaption>La escalera vista como velocidad: picos rápidos y casi 0 en cada meseta.</figcaption></figure>
+
+    <h3>La barra de abajo</h3>
+    <ul>
+      <li><b>Usa del original:</b> qué parte del archivo usa la curva, comparada con la edición del clip. La barra muestra el archivo entero. El tramo naranja es lo que ves en el gráfico, y puedes arrastrar sus bordes para ver más o menos.</li>
+      <li><b>Interp.:</b> <b>Nearest</b> no mezcla cuadros (nítido, pero la cámara lenta puede saltar). <b>Blend</b> mezcla los cuadros vecinos (más suave en cámara lenta).</li>
+      <li><b>Vista:</b> <b>Ajustar</b> encuadra el clip y la curva (es lo normal). <b>Todo</b> muestra el archivo entero. Puedes arrastrar un keyframe más allá de lo que se ve, y el gráfico se reacomoda al soltar.</li>
+    </ul>
+    <div class="tip"><p><b>Clip o compound:</b> un clip puede usar el material de sus handles (lo que hay antes y después en el archivo). Un compound no tiene handles: usa lo que tiene adentro. Por eso, para que una rampa cruce varios planos, júntalos en un compound.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="editar">Editar la curva</h2>
+    <p>El editor se maneja como el editor de splines de Fusion o el de keyframes de la página Edit.</p>
+
+    <h3>Keyframes</h3>
+    <ul>
+      <li><b>Agregar:</b> <b>doble clic</b> sobre la curva, o <kbd>K</kbd> (o <b>◆ Playhead</b>) para agregarlo justo en el cuadro del cabezal de Resolve. Si ya hay un keyframe ahí, <kbd>K</kbd> lo selecciona.</li>
+      <li><b>Mover:</b> arrástralo. Con <kbd>Shift</kbd> se mueve solo en horizontal o solo en vertical, según para dónde empieces. Las flechas lo mueven 1 cuadro (<kbd>Shift</kbd>: 10).</li>
+      <li><b>Borrar:</b> <kbd>Supr</kbd>.</li>
+      <li><b>Valores exactos:</b> arriba del gráfico, al seleccionar uno, puedes escribir el <b>Cuadro</b> y el <b>Cuadro orig.</b> y ver la velocidad en ese punto.</li>
+    </ul>
+    <p>Los keyframes caen siempre en un cuadro entero.</p>
+
+    <h3>Seleccionar varios</h3>
+    <ul>
+      <li><b>Caja:</b> arrastra desde cualquier lugar que no sea un keyframe o una manija. Con <kbd>Shift</kbd> suma a lo que ya tenías.</li>
+      <li><kbd>Shift</kbd> o <kbd>Ctrl</kbd> + clic agrega o quita uno. <kbd>Ctrl</kbd>+<kbd>A</kbd> selecciona todos.</li>
+      <li><b>Caja de transformación</b> (<kbd>Shift</kbd>+<kbd>B</kbd>): un recuadro alrededor de la selección para moverla o escalarla entera.</li>
+    </ul>
+
+    <h3>Manijas</h3>
+    <p>Al seleccionar un keyframe aparecen sus manijas, que dan forma a la curva a cada lado.</p>
+    <ul>
+      <li><b>Arrastrar una manija:</b> la otra gira con ella y se estira en la misma proporción.</li>
+      <li><kbd>Shift</kbd> + arrastrar: estira solo esa manija; la otra sigue alineada.</li>
+      <li><kbd>Alt</kbd> + arrastrar: rompe la manija, y cada lado va por su cuenta (para un quiebre).</li>
+      <li><kbd>Ctrl</kbd> + arrastrar: curva simétrica. El keyframe del otro extremo copia la manija al revés, así una S queda igual en las dos puntas.</li>
+    </ul>
+
+    <h3>Tipos de keyframe y ease</h3>
+    <ul>
+      <li><kbd>S</kbd> <b>Suavizar</b>, <kbd>L</kbd> <b>Lineal</b>, <kbd>F</kbd> <b>Plano</b> (manijas horizontales) para los seleccionados. Sin selección, para todos.</li>
+      <li><kbd>T</kbd> <b>Ease</b>: dos deslizadores, <b>Entrada</b> y <b>Salida</b>, que estiran las manijas hacia el keyframe anterior y el siguiente (0–100 %). <b>Juntas</b> los mueve a la vez.</li>
+    </ul>
+    <figure><img src="../img/ease.webp" width="2160" height="1170" alt="La caja de Ease abierta" loading="lazy"><figcaption>Todos los keyframes seleccionados, con ease al 80 %.</figcaption></figure>
+    <div class="tip"><p><b>Mesetas como en Fusion:</b> pon keyframes a lo largo de la curva, <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>F</kbd> (plano) y <kbd>T</kbd> con <b>Juntas</b> y un ease largo. Los presets «Escalera» arrancan así.</p></div>
+
+    <h3>Imán, marcadores y cabezal</h3>
+    <ul>
+      <li><b>Imán</b> (prendido de entrada): al arrastrar o agregar un keyframe, se pega en el tiempo a los <b>marcadores del timeline</b>, a los keyframes de las otras capas y al corte. Una línea punteada te muestra a qué se pegó. Si mantienes <kbd>Ctrl</kbd> mientras arrastras, se suelta.</li>
+      <li>Los <b>marcadores</b> de Resolve que caen sobre el clip aparecen arriba como banderitas de su color, con el nombre al pasar el mouse.</li>
+      <li>El <b>cabezal</b> de Resolve se ve como una línea roja con su número de cuadro, y un punto donde corta la curva.</li>
+    </ul>
+
+    <h3>Deshacer</h3>
+    <p><kbd>Ctrl</kbd>+<kbd>Z</kbd> deshace y <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> rehace. Cada capa tiene su propio historial. <b>Reset</b> vuelve la capa a su curva de entrada.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="atajos">Atajos</h2>
+    <p>También están en el <b>?</b> de la barra de título.</p>
+    <table>
+      <tr><th>Tecla</th><th>Qué hace</th></tr>
+      <tr><td>Doble clic</td><td>Agregar un keyframe en la curva</td></tr>
+      <tr><td><kbd>K</kbd></td><td>Agregar un keyframe en el cabezal de Resolve</td></tr>
+      <tr><td>Arrastrar en el fondo</td><td>Seleccionar en caja (<kbd>Shift</kbd> suma)</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Seleccionar todos</td></tr>
+      <tr><td><kbd>S</kbd> · <kbd>L</kbd> · <kbd>F</kbd></td><td>Suavizar · Lineal · Plano</td></tr>
+      <tr><td><kbd>T</kbd></td><td>Ease de entrada y salida</td></tr>
+      <tr><td><kbd>Shift</kbd>+<kbd>B</kbd></td><td>Caja de transformación: mover o escalar la selección</td></tr>
+      <tr><td>Flechas</td><td>Mover 1 cuadro (<kbd>Shift</kbd>: 10)</td></tr>
+      <tr><td><kbd>Supr</kbd></td><td>Borrar los seleccionados</td></tr>
+      <tr><td><kbd>Shift</kbd> + arrastrar keyframe</td><td>Solo horizontal o solo vertical</td></tr>
+      <tr><td>Arrastrar manija</td><td>Las dos manijas giran y se estiran juntas</td></tr>
+      <tr><td><kbd>Shift</kbd> + manija</td><td>Estirar solo esa manija</td></tr>
+      <tr><td><kbd>Alt</kbd> + manija</td><td>Romper la manija</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + manija</td><td>Curva simétrica</td></tr>
+      <tr><td><kbd>Ctrl</kbd> al arrastrar</td><td>Soltar el imán</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Deshacer (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>: rehacer)</td></tr>
+    </table>
+
+    <!-- ============================================================ -->
+    <h2 id="capas">Capas sobre un clip</h2>
+    <p>Encima de la rampa, un clip o un compound puede llevar más capas, cada una con su propia curva. Se agregan con <b>+ Capa</b>.</p>
+    <figure><img src="../img/capamenu.webp" width="2160" height="1170" alt="El menú + Capa" loading="lazy"><figcaption>«+ Capa» muestra las capas que el clip todavía no tiene.</figcaption></figure>
+    <p>Las capas van dentro del mismo efecto, <b>después de la rampa</b>. Siguen el tiempo del timeline, el mismo eje que la curva de Tiempo. Mientras editas una capa, la curva de tiempo se ve tenue detrás, y sus keyframes aparecen como marcas abajo, donde el imán se pega.</p>
+    <figure><img src="../img/capas.webp" width="2160" height="1170" alt="Un clip con capas de zoom y blur" loading="lazy"><figcaption>Un clip con Zoom y Blur. A la izquierda, las capas. A la derecha, los ajustes de la capa elegida.</figcaption></figure>
+    <ul>
+      <li><b>El ojo</b> prende o apaga una capa sin perder su curva.</li>
+      <li><b>✕</b> (al pasar el mouse) quita la capa.</li>
+      <li>Cada capa tiene sus <b>presets</b>. <b>Seguir la velocidad</b> pone keyframes donde la rampa cambia de velocidad: 0 donde va más lento y 100 % donde va más rápido. Es la manera rápida de que el zoom o el blur acompañen la rampa.</li>
+      <li>El <b>i</b> de la barra de herramientas explica la capa que estás editando.</li>
+    </ul>
+    <div class="layers">
+      <div class="layer"><h4><i style="background:var(--zoom)"></i>Zoom</h4><p>Arriba acerca, abajo aleja, en pasos de <b>Máximo ×</b>. El <b>Pivote</b> elige hacia dónde va. Presets: Seguir la velocidad, Sin zoom, Push-in, Push-out, Pico al medio.</p></div>
+      <div class="layer"><h4><i style="background:var(--rot)"></i>Rotación</h4><p>Arriba gira a un lado y abajo al otro, en pasos de <b>Máximo °</b>, alrededor del mismo pivote que el zoom. Presets: Quieta, Seguir la velocidad, Inclinar, Balanceo.</p></div>
+      <div class="layer"><h4><i style="background:var(--wobble)"></i>Wobble</h4><p>Cámara en mano. La curva marca cuánto sacude en cada cuadro.</p><ul><li><b>Amplitud %:</b> cuánto se mueve, en % del ancho.</li><li><b>Rotación °:</b> cuánto gira.</li><li><b>Frecuencia:</b> sacudidas por segundo (bajo: en mano; alto: temblor).</li><li><b>Variación / Otra:</b> otra sacudida con la misma curva.</li></ul></div>
+      <div class="layer"><h4><i style="background:var(--blur)"></i>Blur</h4><p>La curva es el % del <b>Máximo</b> (en píxeles). Tipo <b>Direccional</b> (con su dial de dirección), <b>Zoom</b> o <b>Gauss</b>.</p></div>
+      <div class="layer"><h4><i style="background:var(--grain)"></i>Grano</h4><p>La curva es el % de la <b>Intensidad</b>. También tiene <b>Tamaño</b> y <b>Color</b> (Mono o Color).</p></div>
+    </div>
+    <h3>Movimiento compartido</h3>
+    <p>Zoom, rotación y wobble van en <b>un solo Transform</b>, con un único motion blur: un render en vez de tres. Sus ajustes de <b>Motion blur</b> (calidad y ángulo de obturador) y <b>Bordes</b> son compartidos. Con bordes en <b>Mirror</b> no se ven los bordes del cuadro cuando se mueve. <b>Negro</b> deja ver el fondo.</p>
+    <figure><img src="../img/wobble.webp" width="2160" height="1170" alt="La capa Wobble" loading="lazy"><figcaption>Wobble con «Pico al medio»: el clip sacude más en el centro.</figcaption></figure>
+
+    <!-- ============================================================ -->
+    <h2 id="whip">Whip en un adjustment clip</h2>
+    <p>Pon un <b>adjustment clip</b> en una pista de arriba, sobre el corte entre dos planos, y selecciónalo. El panel encuentra el corte abajo y arma el whip alrededor.</p>
+    <figure><img src="../img/whip.webp" width="2160" height="1170" alt="El whip sobre un adjustment clip" loading="lazy"><figcaption>El whip: acelera hasta el corte (línea punteada), salta al otro lado y frena. Abajo, los clips que tiene debajo y el corte.</figcaption></figure>
+    <h3>La capa Whip</h3>
+    <ul>
+      <li>Son dos curvas, una a cada lado del corte. Los <b>4 puntos grises están anclados</b>: el whip llega a su máximo justo en el corte. Le das forma con las manijas.</li>
+      <li><b>Paneo:</b> <b>Distancia</b> (cuánto se desplaza) y <b>Dirección</b> (el dial, o los grados; con <kbd>Shift</kbd> salta de a 15°).</li>
+      <li><b>Rotación:</b> un giro de tantos <b>Grados</b> en vez de, o además de, el paneo.</li>
+      <li><b>Motion blur</b> y <b>Bordes</b>, como en las capas de un clip.</li>
+      <li>Presets: <b>Latigazo, Suave, Simétrico, Lineal</b>.</li>
+    </ul>
+    <h3>Las otras capas</h3>
+    <ul>
+      <li><b>Zoom:</b> dos curvas partidas en el corte. <b>Estirar la salida</b> (acelera hasta el corte) o <b>Estirar la entrada</b> (frena desde el corte) sirven cuando una rampa se queda sin material. También: Las dos puntas, Pulso en el corte, Push-in y Push-out lento.</li>
+      <li><b>Blur:</b> un pico en el corte. Puede <b>seguir la dirección del whip</b>.</li>
+      <li><b>Grano:</b> un pico de grano en el corte ayuda a disimularlo.</li>
+      <li><b>+ Capa</b> suma <b>Rotación</b> (se suma a la del whip) y <b>Wobble</b>.</li>
+    </ul>
+    <figure><img src="../img/zoomajuste.webp" width="2160" height="1170" alt="La capa Zoom de un adjustment clip" loading="lazy"><figcaption>Zoom con «Estirar la salida»: acerca hasta el corte y después vuelve a la normalidad.</figcaption></figure>
+    <h3>Si mueves el adjustment clip</h3>
+    <p>Con <b>Seguir el corte</b> prendido, si mueves o estiras el adjustment clip, la curva se reacomoda al corte cuando lo vuelves a seleccionar.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="render">Liviano, Final y render</h2>
+    <p>Las rampas con Blend, el motion blur con muchas muestras y el grano son pesados para reproducir mientras editas. Por eso, arriba, <b>Edición</b> tiene dos calidades para <b>todos</b> los clips que tocó el panel:</p>
+    <ul>
+      <li><b>Liviano:</b> mientras editas, cada clip usa una versión barata de sus efectos: rampa en Nearest, motion blur con 2 muestras y grano apagado. El blur queda, porque es liviano.</li>
+      <li><b>Final:</b> la calidad que elegiste en cada clip. Es la del render.</li>
+    </ul>
+    <p>Los ajustes que ves en el panel son siempre los finales: Liviano no los cambia, solo escribe la versión barata.</p>
+    <div class="warn"><p><b>Antes de exportar:</b> pasa todo a <b>Final</b>. Cuando abres la página <b>Deliver</b> con clips todavía en Liviano, el panel te avisa y ofrece <b>Pasar todo a Final</b>. <b>Preparar para render</b> (en la lista de clips) lo hace en <b>todos los timelines</b> del proyecto.</p></div>
+
+    <!-- ============================================================ -->
+    <h2 id="clips">La lista de clips</h2>
+    <p><b>Clips</b>, en la barra de título, abre la lista de clips con Ramp-o-matic, de <b>Este timeline</b> o de <b>Todos</b>. Cada uno muestra su pista, su timecode y en qué calidad está. Con un clic vas al clip, aunque esté en otro timeline.</p>
+    <figure><img src="../img/clips.webp" width="2160" height="1170" alt="La lista de clips" loading="lazy"><figcaption>Uno de los clips quedó en Final mientras el resto está en Liviano: se marca en naranja.</figcaption></figure>
+    <p><b>Seguir selección</b>, prendido, hace que el panel muestre lo que selecciones en el timeline. Apagado, se queda en el clip que elegiste en la lista.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="actualizar">Actualizar y desinstalar</h2>
+    <figure><img src="../img/ajustes.webp" width="2160" height="1170" alt="Los ajustes del panel" loading="lazy"><figcaption>El engranaje abre los ajustes.</figcaption></figure>
+    <ul>
+      <li><b>Buscar al abrir el panel</b> (prendido de entrada): unos segundos después de abrir el panel, se fija si hay una versión nueva. Si la hay, aparece <b>Actualizar a …</b> en la barra de título. Solo lee el archivo de versión en GitHub: no se envía nada sobre ti ni tus proyectos.</li>
+      <li><b>Buscar actualizaciones</b> lo hace en el momento. Después de actualizar, cierra y vuelve a abrir el panel. Si la versión trae un efecto nuevo, reinicia Resolve.</li>
+      <li>Las actualizaciones vienen firmadas, y el panel instala solo lo que verifica.</li>
+      <li><b>Desinstalar Ramp-o-matic</b> quita el panel y el efecto al cerrar. Los clips que ya tienen el efecto siguen funcionando, porque cada uno guarda su propia copia.</li>
+      <li><b>Abrir la carpeta de registros</b>: si algo falla, esos archivos ayudan a encontrar qué pasó.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h2 id="problemas">Si algo no anda</h2>
+    <h3>El panel no aparece en Workflow Integrations</h3>
+    <p>Reinicia Resolve después de instalar. Si sigue sin aparecer, vuelve a arrastrar el <b>.lua</b> a la consola, que repara la instalación.</p>
+    <h3>El panel muestra otro clip</h3>
+    <p>Si recortaste un clip arrastrando su borde, Resolve selecciona el borde y no el clip, así que el panel muestra el clip bajo el cabezal. Haz clic en el clip. Y si volviste de la lista de clips y el panel no cambia al hacer clic, selecciona otro clip y vuelve.</p>
+    <h3>La rampa se ve distinta en el render</h3>
+    <p>Revisa que esté todo en <b>Final</b> (ver <a href="#render">Liviano, Final y render</a>). En Liviano, la rampa usa Nearest y no lleva grano.</p>
+    <h3>Toqué el efecto a mano en el Inspector o en Fusion</h3>
+    <p>El panel lee la rampa que guardó él. Si cambias la curva a mano, la próxima vez que edites desde el panel se escribe la del panel.</p>
+    <h3>No se ve el cambio en el visor</h3>
+    <p>Con <b>En vivo</b> apagado, el panel no escribe hasta que aprietas <b>Aplicar</b>. Si estaba prendido, haz clic en <b>● Resolve</b> para que vuelva a leer.</p>
+  </article>
+</div>
+
+<footer class="foot">Ramp-o-matic 0.2.0 · de RE! · <a href="../">Descarga</a> · <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases">Todas las versiones</a></footer>
+
+<script>
+// The table of contents follows the section being read.
+(function () {
+    const links = [...document.querySelectorAll('#toc a')];
+    const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver((es) => {
+        es.forEach((e) => { if (e.isIntersecting) { links.forEach((a) => a.classList.remove('on')); const a = map.get(e.target.id); if (a) a.classList.add('on'); } });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    document.querySelectorAll('.doc h2[id]').forEach((h) => io.observe(h));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramp-o-matic: speed ramps y whips para DaVinci Resolve Studio</title>
+<meta name="description" content="Un panel para DaVinci Resolve Studio con un editor de curvas grande: speed ramps, whip transitions, zoom, rotación, wobble, blur y grano.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="logo.svg" alt="" width="26" height="26">Ramp-o-matic <span class="by">de RE!</span></a>
+  <nav>
+    <a href="#instalar" class="hide-s"><span data-l="es">Instalar</span><span data-l="en">Install</span></a>
+    <a href="guia/"><span data-l="es">Guía</span><span data-l="en">Guide</span></a>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set="es">ES</button><button type="button" data-set="en">EN</button></div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 data-l="es">Speed ramps y whips<br>con <em>curvas de verdad</em></h1>
+    <h1 data-l="en">Speed ramps and whips<br>with <em>real curves</em></h1>
+    <p class="lead" data-l="es">Un panel para DaVinci Resolve Studio con un editor de curvas grande, al estilo del editor de splines de Fusion. Selecciona un clip y dibuja su velocidad. Sobre un corte, arma un whip. Y suma zoom, rotación, cámara en mano, blur y grano, cada uno con su propia curva.</p>
+    <p class="lead" data-l="en">A panel for DaVinci Resolve Studio with a big curve editor, in the spirit of Fusion's Spline Editor. Select a clip and draw its speed. Over a cut, build a whip. Then add zoom, rotation, handheld shake, blur and grain, each with its own curve.</p>
+    <div class="actions">
+      <a class="cta" href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        <span data-l="es">Descargar Ramp-o-matic</span><span data-l="en">Download Ramp-o-matic</span></a>
+      <a class="ghost" href="guia/"><span data-l="es">Leer la guía</span><span data-l="en">Read the guide (Spanish)</span></a>
+    </div>
+    <p class="meta"><span data-l="es">Versión 0.2.0 · Gratis · Windows · DaVinci Resolve Studio 21</span><span data-l="en">Version 0.2.0 · Free · Windows · DaVinci Resolve Studio 21</span></p>
+    <div class="shot"><img src="img/tiempo.webp" width="2160" height="1170" alt="El panel de Ramp-o-matic con una rampa de velocidad en escalera" loading="eager"></div>
+  </section>
+
+  <section class="section">
+    <h2 data-l="es">Qué hace</h2><h2 data-l="en">What it does</h2>
+    <p class="sub" data-l="es">El panel mira qué tienes seleccionado en el timeline y te da la herramienta que corresponde.</p>
+    <p class="sub" data-l="en">The panel looks at what's selected on the timeline and gives you the right tool for it.</p>
+    <div class="cards">
+      <div class="card"><img src="img/tiempo.webp" width="2160" height="1170" alt="" loading="lazy"><div>
+        <h3 data-l="es">Rampas de velocidad</h3><h3 data-l="en">Speed ramps</h3>
+        <p data-l="es">En un clip o un compound: una curva de tiempo con keyframes, manijas, ease y presets. Cámara lenta, congelados, reversa e ida y vuelta, todo en la misma curva.</p>
+        <p data-l="en">On a clip or a compound: a time curve with keyframes, handles, ease and presets. Slow motion, freezes, reverse and ping-pong, all in one curve.</p>
+      </div></div>
+      <div class="card"><img src="img/capas.webp" width="2160" height="1170" alt="" loading="lazy"><div>
+        <h3 data-l="es">Capas sobre el clip</h3><h3 data-l="en">Layers on the clip</h3>
+        <p data-l="es">Zoom, rotación, wobble (cámara en mano), blur y grano encima de la rampa. Con «Seguir la velocidad», cada capa se acomoda sola a la rampa.</p>
+        <p data-l="en">Zoom, rotation, wobble (handheld shake), blur and grain on top of the ramp. "Follow the speed" shapes each one to the ramp for you.</p>
+      </div></div>
+      <div class="card"><img src="img/whip.webp" width="2160" height="1170" alt="" loading="lazy"><div>
+        <h3 data-l="es">Whip transitions</h3><h3 data-l="en">Whip transitions</h3>
+        <p data-l="es">En un adjustment clip sobre un corte: paneo o giro con motion blur, que llega al máximo justo en el corte. Más zoom, blur, grano y wobble.</p>
+        <p data-l="en">On an adjustment clip over a cut: a pan or spin with motion blur that peaks right at the cut. Plus zoom, blur, grain and wobble.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="section" id="instalar">
+    <h2 data-l="es">Instalar</h2><h2 data-l="en">Install</h2>
+    <p class="sub" data-l="es">Un solo archivo. Sin instalador ni permisos de administrador.</p>
+    <p class="sub" data-l="en">One file. No installer, no admin rights.</p>
+    <ol class="steps" data-l="es">
+      <li>Descarga <b>Ramp-o-matic-0.2.0.lua</b> de la <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">última versión</a>.</li>
+      <li>En DaVinci Resolve Studio, abre <b>Workspace → Console</b>.</li>
+      <li>Arrastra el archivo <b>.lua</b> a la consola. Instala el panel y el efecto.</li>
+      <li>Reinicia Resolve y abre <b>Workspace → Workflow Integrations → Ramp-o-matic</b>.</li>
+    </ol>
+    <ol class="steps" data-l="en">
+      <li>Download <b>Ramp-o-matic-0.2.0.lua</b> from the <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">latest release</a>.</li>
+      <li>In DaVinci Resolve Studio, open <b>Workspace → Console</b>.</li>
+      <li>Drag the <b>.lua</b> file onto the Console. It installs the panel and the effect.</li>
+      <li>Restart Resolve, then open <b>Workspace → Workflow Integrations → Ramp-o-matic</b>.</li>
+    </ol>
+    <div class="req" data-l="es"><span>DaVinci Resolve Studio 21 (los paneles de Workflow Integration son solo de Studio)</span><span>Windows 10 u 11</span><span>Las actualizaciones se instalan desde el panel</span></div>
+    <div class="req" data-l="en"><span>DaVinci Resolve Studio 21 (Workflow Integration panels are Studio only)</span><span>Windows 10 or 11</span><span>Updates install from the panel itself</span></div>
+  </section>
+
+  <section class="section">
+    <h2 data-l="es">¿Primera vez?</h2><h2 data-l="en">First time?</h2>
+    <p class="sub" data-l="es">La guía explica todo, paso a paso y con capturas: la curva de tiempo, los atajos, cada capa, el whip y cómo dejar todo listo para el render.</p>
+    <p class="sub" data-l="en">The guide (in Spanish, like the panel) covers everything step by step, with screenshots: the time curve, the shortcuts, each layer, the whip, and getting ready to render.</p>
+    <a class="cta" href="guia/"><span data-l="es">Abrir la guía</span><span data-l="en">Open the guide</span></a>
+  </section>
+</main>
+
+<footer class="foot">
+  <span data-l="es">Ramp-o-matic 0.2.0 · de RE! · <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases">Todas las versiones</a></span>
+  <span data-l="en">Ramp-o-matic 0.2.0 · by RE! · <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases">All releases</a></span>
+</footer>
+
+<script>
+(function () {
+    const pick = (l) => {
+        document.documentElement.lang = l;
+        document.querySelectorAll('.lang button').forEach((b) => b.classList.toggle('on', b.dataset.set === l));
+        try { localStorage.setItem('ramp.site.lang', l); } catch (e) { /* private mode */ }
+    };
+    let l = new URLSearchParams(location.search).get('lang');
+    try { l = l || localStorage.getItem('ramp.site.lang'); } catch (e) { /* private mode */ }
+    if (!l) l = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+    pick(l === 'en' ? 'en' : 'es');
+    document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => pick(b.dataset.set)));
+})();
+</script>
+</body>
+</html>
