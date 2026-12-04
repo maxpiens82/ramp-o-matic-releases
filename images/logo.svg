@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs><filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter></defs>
+  <g fill="none" stroke="#ff8a1f" stroke-width="1.6" stroke-linejoin="round">
+    <path filter="url(#g)" opacity=".8" d="M12 2L21 12L12 22L3 12Z M3 12L12 15L21 12 M12 2L12 22"/>
+    <path d="M12 2L21 12L12 22L3 12Z M3 12L12 15L21 12 M12 2L12 22"/>
+  </g>
+  <path d="M12 2L3 12L12 15Z" fill="#ff8a1f"/>
+</svg>
