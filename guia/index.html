@@ -39,7 +39,7 @@
 
   <article class="doc">
     <h1>Guía de Ramp-o-matic</h1>
-    <p class="intro">Todo lo que hace el panel, en el orden en que lo vas a necesitar. Versión 0.5.2.</p>
+    <p class="intro">Todo lo que hace el panel, en el orden en que lo vas a necesitar. Versión 0.5.3.</p>
 
     <!-- ============================================================ -->
     <h2 id="que-es">Qué es</h2>
@@ -54,7 +54,7 @@
     <!-- ============================================================ -->
     <h2 id="instalar">Instalar</h2>
     <ol>
-      <li>Descarga <b>Ramp-o-matic-0.5.2.lua</b> de la <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">última versión</a>.</li>
+      <li>Descarga <b>Ramp-o-matic-0.5.3.lua</b> de la <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">última versión</a>.</li>
       <li>En DaVinci Resolve Studio, abre <b>Workspace → Console</b>.</li>
       <li>Arrastra el archivo <b>.lua</b> a la consola. Instala el panel y el efecto <b>Ramp-o-matic</b> (queda en <b>Effects → Ramp-o-matic</b>).</li>
       <li>Reinicia Resolve y abre <b>Workspace → Workflow Integrations → Ramp-o-matic</b>.</li>
@@ -292,6 +292,10 @@
     <p>Pasa si cambiaste el largo del adjustment clip en modo Trim (<kbd>T</kbd>): ese recorte arrastra también los clips de abajo y el clip de antes del corte no se estira. Deshazlo con <kbd>Ctrl</kbd>+<kbd>Z</kbd> y cambia el largo con la herramienta de selección (<kbd>A</kbd>). El panel avisa cuando queda un hueco bajo el adjustment clip.</p>
     <h3>El final del adjustment clip queda en negro</h3>
     <p>El visor dice <i>No frame available for MediaOut1</i> en los últimos cuadros. Pasaba hasta la 0.5.1 al estirar el adjustment clip más allá del largo que tenía cuando aplicaste el whip. Desde la 0.5.2, el panel lo arregla solo cuando vuelve a escribir el whip: selecciona el adjustment clip y toca <b>Aplicar</b>. El whip va a un comp nuevo con el largo actual, y el viejo queda en el clip sin usarse.</p>
+    <h3>El comienzo del adjustment clip queda en negro</h3>
+    <p>Pasa si estiras el comienzo de un adjustment clip creado con <b>+ Adjustment clip</b> más allá de donde empezaba: Resolve no le da imagen a su comp en esos cuadros, y ningún comp nuevo lo arregla. El panel te avisa cuántos cuadros son. Recórtalo hasta donde empezaba o crea uno nuevo, más largo, con <b>+ Adjustment clip</b> (los cuadros a cada lado se cambian en Ajustes).</p>
+    <h3>El látigo quedó antes del corte después de recortar el comienzo</h3>
+    <p>Pasaba hasta la 0.5.2 al recortar el comienzo de un adjustment clip creado con <b>+ Adjustment clip</b>. Desde la 0.5.3 el salto queda en el corte. Un clip que ya quedó corrido no se corrige solo: crea uno nuevo con <b>+ Adjustment clip</b> y aplica el whip.</p>
     <h3>La rampa se ve distinta en el render</h3>
     <p>Revisa que esté todo en <b>Final</b> (ver <a href="#render">Liviano, Final y render</a>). En Liviano, la rampa usa Nearest y no lleva grano.</p>
     <h3>Toqué el efecto a mano en el Inspector o en Fusion</h3>
@@ -301,7 +305,7 @@
   </article>
 </div>
 
-<footer class="foot">Ramp-o-matic 0.5.2 · de RE! · <a href="../">Descarga</a> · <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases">Todas las versiones</a></footer>
+<footer class="foot">Ramp-o-matic 0.5.3 · de RE! · <a href="../">Descarga</a> · <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases">Todas las versiones</a></footer>
 
 <script>
 // The table of contents follows the section being read.
