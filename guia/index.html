@@ -39,7 +39,7 @@
 
   <article class="doc">
     <h1>Guía de Ramp-o-matic</h1>
-    <p class="intro">Todo lo que hace el panel, en el orden en que lo vas a necesitar. Versión 0.4.0.</p>
+    <p class="intro">Todo lo que hace el panel, en el orden en que lo vas a necesitar. Versión 0.5.0.</p>
 
     <!-- ============================================================ -->
     <h2 id="que-es">Qué es</h2>
@@ -54,7 +54,7 @@
     <!-- ============================================================ -->
     <h2 id="instalar">Instalar</h2>
     <ol>
-      <li>Descarga <b>Ramp-o-matic-0.4.0.lua</b> de la <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">última versión</a>.</li>
+      <li>Descarga <b>Ramp-o-matic-0.5.0.lua</b> de la <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">última versión</a>.</li>
       <li>En DaVinci Resolve Studio, abre <b>Workspace → Console</b>.</li>
       <li>Arrastra el archivo <b>.lua</b> a la consola. Instala el panel y el efecto <b>Ramp-o-matic</b> (queda en <b>Effects → Ramp-o-matic</b>).</li>
       <li>Reinicia Resolve y abre <b>Workspace → Workflow Integrations → Ramp-o-matic</b>.</li>
@@ -79,6 +79,7 @@
       <tr><td>Etiqueta naranja</td><td>Qué estás editando: <b>Speed ramp</b>, o las capas de un adjustment clip (<b>Whip · Zoom · Blur · Grano</b>).</td></tr>
       <tr><td>Nombre del clip</td><td>Pista, timecode, largo en cuadros y fps del clip.</td></tr>
       <tr><td>Edición: Liviano / Final</td><td>La calidad con la que se ven los efectos mientras editas (ver <a href="#render">Liviano, Final y render</a>).</td></tr>
+      <tr><td>+ Unión</td><td>Crea un adjustment clip sobre la unión de dos clips que está bajo el cabezal (ver <a href="#whip">Whip en un adjustment clip</a>).</td></tr>
       <tr><td>Clips</td><td>La lista de clips del timeline que tienen Ramp-o-matic. El punto avisa si alguno quedó en la otra calidad.</td></tr>
       <tr><td><b>?</b></td><td>Los atajos de teclado.</td></tr>
       <tr><td>Engranaje</td><td>Ajustes: idioma, tamaño del texto, la guía, actualizaciones, desinstalar y registros.</td></tr>
@@ -224,6 +225,8 @@
     <!-- ============================================================ -->
     <h2 id="whip">Whip en un adjustment clip</h2>
     <p>Pon un <b>adjustment clip</b> en una pista de arriba, sobre el corte entre dos planos, y selecciónalo. El panel encuentra el corte abajo y arma el whip alrededor.</p>
+    <p>Más rápido: pon el cabezal en la unión y toca <b>+ Unión</b>, arriba en el panel. Crea el adjustment clip en la primera pista libre de arriba, con 10 cuadros a cada lado del corte, y el panel lo muestra listo para elegir una curva y aplicarla. Los cuadros se cambian en <b>Ajustes</b>.</p>
+    <div class="tip"><p><b>Cambiar el largo:</b> estira o recorta el adjustment clip por cualquier lado y cada mitad de la curva se estira sola hasta el corte, sin volver a aplicar. Hazlo con la herramienta de selección (<kbd>A</kbd>): en modo Trim (<kbd>T</kbd>) el recorte arrastra también los clips de abajo y puede dejar un hueco negro antes del corte. Si queda un hueco bajo el adjustment clip, el panel te avisa.</p></div>
     <figure><img src="../img/whip.webp" width="2160" height="1170" alt="El whip sobre un adjustment clip" loading="lazy"><figcaption>El whip: acelera hasta el corte (línea punteada), salta al otro lado y frena. Abajo, los clips que tiene debajo y el corte.</figcaption></figure>
     <h3>La capa Whip</h3>
     <ul>
@@ -268,6 +271,7 @@
       <li><b>Idioma:</b> español o inglés. El panel se vuelve a cargar en el idioma elegido; lo que ya aplicaste queda como estaba.</li>
       <li><b>Tamaño del texto:</b> agranda o achica todo el panel, de 90 % a 130 %. El gráfico se reacomoda al espacio que queda.</li>
       <li><b>Abrir la guía</b> abre esta página en el navegador.</li>
+      <li><b>Adjustment clip en la unión:</b> cuántos cuadros a cada lado del corte cubre el adjustment clip que crea <b>+ Unión</b> (10 de entrada, de 1 a 120).</li>
     </ul>
     <h3>Actualizar y desinstalar</h3>
     <ul>
@@ -284,6 +288,8 @@
     <p>Reinicia Resolve después de instalar. Si sigue sin aparecer, vuelve a arrastrar el <b>.lua</b> a la consola, que repara la instalación.</p>
     <h3>El panel muestra otro clip</h3>
     <p>Si recortaste un clip arrastrando su borde, Resolve selecciona el borde y no el clip, así que el panel muestra el clip bajo el cabezal. Haz clic en el clip. Y si volviste de la lista de clips y el panel no cambia al hacer clic, selecciona otro clip y vuelve.</p>
+    <h3>Aparece un hueco negro antes del corte</h3>
+    <p>Pasa si cambiaste el largo del adjustment clip en modo Trim (<kbd>T</kbd>): ese recorte arrastra también los clips de abajo y el clip de antes del corte no se estira. Deshazlo con <kbd>Ctrl</kbd>+<kbd>Z</kbd> y cambia el largo con la herramienta de selección (<kbd>A</kbd>). El panel avisa cuando queda un hueco bajo el adjustment clip.</p>
     <h3>La rampa se ve distinta en el render</h3>
     <p>Revisa que esté todo en <b>Final</b> (ver <a href="#render">Liviano, Final y render</a>). En Liviano, la rampa usa Nearest y no lleva grano.</p>
     <h3>Toqué el efecto a mano en el Inspector o en Fusion</h3>
@@ -293,7 +299,7 @@
   </article>
 </div>
 
-<footer class="foot">Ramp-o-matic 0.4.0 · de RE! · <a href="../">Descarga</a> · <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases">Todas las versiones</a></footer>
+<footer class="foot">Ramp-o-matic 0.5.0 · de RE! · <a href="../">Descarga</a> · <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases">Todas las versiones</a></footer>
 
 <script>
 // The table of contents follows the section being read.
