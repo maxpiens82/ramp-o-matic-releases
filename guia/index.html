@@ -39,7 +39,7 @@
 
   <article class="doc">
     <h1>Guía de Ramp-o-matic</h1>
-    <p class="intro">Todo lo que hace el panel, en el orden en que lo vas a necesitar. Versión 0.5.4.</p>
+    <p class="intro">Todo lo que hace el panel, en el orden en que lo vas a necesitar. Versión 0.6.0.</p>
 
     <!-- ============================================================ -->
     <h2 id="que-es">Qué es</h2>
@@ -54,7 +54,7 @@
     <!-- ============================================================ -->
     <h2 id="instalar">Instalar</h2>
     <ol>
-      <li>Descarga <b>Ramp-o-matic-0.5.4.lua</b> de la <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">última versión</a>.</li>
+      <li>Descarga <b>Ramp-o-matic-0.6.0.lua</b> de la <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">última versión</a>.</li>
       <li>En DaVinci Resolve Studio, abre <b>Workspace → Console</b>.</li>
       <li>Arrastra el archivo <b>.lua</b> a la consola. Instala el panel y el efecto <b>Ramp-o-matic</b> (queda en <b>Effects → Ramp-o-matic</b>).</li>
       <li>Reinicia Resolve y abre <b>Workspace → Workflow Integrations → Ramp-o-matic</b>.</li>
@@ -121,6 +121,7 @@
     <ul>
       <li><b>Usa del original:</b> qué parte del archivo usa la curva, comparada con la edición del clip. La barra muestra el archivo entero. El tramo naranja es lo que ves en el gráfico, y puedes arrastrar sus bordes para ver más o menos.</li>
       <li><b>Interp.:</b> <b>Nearest</b> no mezcla cuadros (nítido, pero la cámara lenta puede saltar). <b>Blend</b> mezcla los cuadros vecinos (más suave, con algo de fantasma). <b>Optical Flow</b> (el de entrada) inventa los cuadros intermedios siguiendo el movimiento: lo más suave en cámara lenta, pero tarda más en renderizar. Solo se usa en Final; mientras editas en Liviano, la rampa va en Nearest. Es el optical flow de Fusion: el Retime Process del clip en Resolve no afecta a la rampa.</li>
+      <li><b>Motion blur</b> (al lado de Interp.): borronea la imagen siguiendo su propio movimiento, como una cámara de verdad. Mucho donde la rampa va rápido, nada donde se frena, y más en lo que está cerca que en el fondo. El número es el ángulo de obturador: 180° es el blur de una cámara normal; más, más largo. Viene prendido en los clips nuevos (los que ya tenían una rampa de antes quedan como estaban). Se calcula con optical flow, así que el render tarda bastante más: si apuras un render largo, apágalo. Solo se ve en Final.</li>
       <li><b>Vista:</b> <b>Ajustar</b> encuadra el clip y la curva (es lo normal). <b>Todo</b> muestra el archivo entero. Puedes arrastrar un keyframe más allá de lo que se ve, y el gráfico se reacomoda al soltar.</li>
     </ul>
     <div class="tip"><p><b>Clip o compound:</b> un clip puede usar el material de sus handles (lo que hay antes y después en el archivo). Un compound no tiene handles: usa lo que tiene adentro. Por eso, para que una rampa cruce varios planos, júntalos en un compound.</p></div>
@@ -253,7 +254,7 @@
     <h2 id="render">Liviano, Final y render</h2>
     <p>Las rampas con Blend u Optical Flow, el motion blur con muchas muestras y el grano son pesados para reproducir mientras editas. Por eso, arriba, <b>Edición</b> tiene dos calidades para <b>todos</b> los clips que tocó el panel:</p>
     <ul>
-      <li><b>Liviano:</b> mientras editas, cada clip usa una versión barata de sus efectos: rampa en Nearest, motion blur con 2 muestras y grano apagado. El blur queda, porque es liviano.</li>
+      <li><b>Liviano:</b> mientras editas, cada clip usa una versión barata de sus efectos: rampa en Nearest, motion blur con 2 muestras, sin el motion blur de la rampa y grano apagado. El blur queda, porque es liviano.</li>
       <li><b>Final:</b> la calidad que elegiste en cada clip. Es la del render.</li>
     </ul>
     <p>Los ajustes que ves en el panel son siempre los finales: Liviano no los cambia, solo escribe la versión barata.</p>
@@ -307,7 +308,7 @@
   </article>
 </div>
 
-<footer class="foot">Ramp-o-matic 0.5.4 · de RE! · <a href="../">Descarga</a> · <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases">Todas las versiones</a></footer>
+<footer class="foot">Ramp-o-matic 0.6.0 · de RE! · <a href="../">Descarga</a> · <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases">Todas las versiones</a></footer>
 
 <script>
 // The table of contents follows the section being read.
