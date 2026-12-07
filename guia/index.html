@@ -39,7 +39,7 @@
 
   <article class="doc">
     <h1>Guía de Ramp-o-matic</h1>
-    <p class="intro">Todo lo que hace el panel, en el orden en que lo vas a necesitar. Versión 0.6.0.</p>
+    <p class="intro">Todo lo que hace el panel, en el orden en que lo vas a necesitar. Versión 0.6.1.</p>
 
     <!-- ============================================================ -->
     <h2 id="que-es">Qué es</h2>
@@ -54,7 +54,7 @@
     <!-- ============================================================ -->
     <h2 id="instalar">Instalar</h2>
     <ol>
-      <li>Descarga <b>Ramp-o-matic-0.6.0.lua</b> de la <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">última versión</a>.</li>
+      <li>Descarga <b>Ramp-o-matic-0.6.1.lua</b> de la <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases/latest">última versión</a>.</li>
       <li>En DaVinci Resolve Studio, abre <b>Workspace → Console</b>.</li>
       <li>Arrastra el archivo <b>.lua</b> a la consola. Instala el panel y el efecto <b>Ramp-o-matic</b> (queda en <b>Effects → Ramp-o-matic</b>).</li>
       <li>Reinicia Resolve y abre <b>Workspace → Workflow Integrations → Ramp-o-matic</b>.</li>
@@ -103,6 +103,11 @@
 
     <h3>Las puntas</h3>
     <p>El primer y el último keyframe quedan siempre al principio y al final del clip en el timeline, pero <b>suben y bajan</b>: eligen desde qué cuadro del original arranca el clip y en cuál termina. Así puedes arrancar más tarde, terminar antes, ir para atrás o hacer ida y vuelta. Las líneas punteadas horizontales marcan la <b>edición del clip</b> (lo que usaba antes de la rampa).</p>
+
+    <h3>Recortar el clip o cambiarle la velocidad</h3>
+    <p><b>Recortar</b> una punta del clip (arrastrar su borde) no mueve la curva: los keyframes se quedan en los cuadros que elegiste, así que lo que pusiste en un beat sigue en el beat. La curva se corta donde ahora empieza o termina el clip. Si alargas una punta más allá de donde llegaba la curva, esos cuadros quedan quietos en el primer o el último cuadro de la curva hasta que los edites en el panel.</p>
+    <p><b>Cambiar la velocidad del clip</b> con el retime de Resolve (<kbd>Ctrl</kbd>+<kbd>R</kbd>, arrastrando el borde de la barra de velocidad) sí estira o comprime la curva junto con el clip. El panel, apenas ve el clip con la velocidad nueva (enseguida si lo tienes seleccionado, o cuando lo selecciones), lo vuelve a escribir solo, para que el largo del motion blur y el wobble sigan esa velocidad.</p>
+    <p>Esto vale para las rampas que el panel escribió desde la 0.6.1. Una rampa anterior se sigue estirando al recortarla hasta que la edites o la apliques de nuevo.</p>
 
     <h3>Presets</h3>
     <p>Pasa el mouse por <b>Presets</b> para ver curvas listas. Elegir uno reemplaza la curva de la capa, y se deshace con <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
@@ -308,7 +313,7 @@
   </article>
 </div>
 
-<footer class="foot">Ramp-o-matic 0.6.0 · de RE! · <a href="../">Descarga</a> · <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases">Todas las versiones</a></footer>
+<footer class="foot">Ramp-o-matic 0.6.1 · de RE! · <a href="../">Descarga</a> · <a href="https://github.com/maxpiens82/ramp-o-matic-releases/releases">Todas las versiones</a></footer>
 
 <script>
 // The table of contents follows the section being read.
